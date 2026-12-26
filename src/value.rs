@@ -111,7 +111,7 @@ impl BatchBuilder {
             return Ok(());
         }
         let output = self.finish()?;
-        worker.emit_rows(&output).await?;
+        worker.yield_rows(&output).await?;
         worker.progress(output.num_rows() as u64);
         Ok(())
     }
