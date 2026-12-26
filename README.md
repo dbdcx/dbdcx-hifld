@@ -13,7 +13,7 @@ electric utilities, cellular towers and antennas in the United States, from the 
 August 2025. [More](docs/hifld.md).
 
 ```sql
-SELECT * FROM hifld_transmission_lines(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_transmission_lines(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 ```sh

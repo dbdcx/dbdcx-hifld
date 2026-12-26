@@ -15,7 +15,7 @@ functions:
     description: "Electric transmission lines."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
         optional: true
 
   - name: hifld_antenna_structures
@@ -23,7 +23,7 @@ functions:
     description: "FCC antenna structures (subset of the ASR)."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
         optional: true
 
   - name: hifld_cellular_towers
@@ -31,7 +31,7 @@ functions:
     description: "FCC cellular licence sites."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
         optional: true
 
   - name: hifld_hospitals
@@ -39,7 +39,7 @@ functions:
     description: "Hospitals."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
         optional: true
 
   - name: hifld_ems_stations
@@ -47,7 +47,7 @@ functions:
     description: "Fire and EMS stations."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
         optional: true
 
   - name: hifld_electric_retail_territories
@@ -55,7 +55,7 @@ functions:
     description: "Electric retail service territories."
     parameters:
       - name: bbox
-        type: varchar
+        type: {name: array, element: double}
         optional: true
 
 examples:
@@ -65,7 +65,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM hifld_transmission_lines(bbox => '-90.4,32.2,-90.0,32.5')
+        FROM hifld_transmission_lines(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5])
         LIMIT 10
   - title: "FCC antenna structures (subset of the ASR)"
     description: The first 10 rows in a bounding box.
@@ -73,7 +73,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM hifld_antenna_structures(bbox => '-90.4,32.2,-90.0,32.5')
+        FROM hifld_antenna_structures(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5])
         LIMIT 10
   - title: "FCC cellular licence sites"
     description: The first 10 rows in a bounding box.
@@ -81,7 +81,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM hifld_cellular_towers(bbox => '-90.4,32.2,-90.0,32.5')
+        FROM hifld_cellular_towers(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5])
         LIMIT 10
   - title: "Hospitals"
     description: The first 10 rows in a bounding box.
@@ -89,7 +89,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM hifld_hospitals(bbox => '-90.4,32.2,-90.0,32.5')
+        FROM hifld_hospitals(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5])
         LIMIT 10
   - title: "Fire and EMS stations"
     description: The first 10 rows in a bounding box.
@@ -97,7 +97,7 @@ examples:
     statements:
       - |
         SELECT *
-        FROM hifld_ems_stations(bbox => '-90.4,32.2,-90.0,32.5')
+        FROM hifld_ems_stations(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5])
         LIMIT 10
   - title: "Electric retail service territories"
     description: The first 10 rows in a bounding box.
@@ -105,5 +105,5 @@ examples:
     statements:
       - |
         SELECT *
-        FROM hifld_electric_retail_territories(bbox => '-90.4,32.2,-90.0,32.5')
+        FROM hifld_electric_retail_territories(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5])
         LIMIT 10

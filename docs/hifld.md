@@ -31,12 +31,12 @@ The host has to grant the functions the origin `https://data.source.coop`. In a 
 `hifld_transmission_lines(bbox => …)`: Electric transmission lines.
 
 ```sql
-SELECT * FROM hifld_transmission_lines(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_transmission_lines(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar |  | west,south,east,north in EPSG:4326; everything by default |
+| `bbox` | double[] |  | `ARRAY[west, south, east, north]` in EPSG:4326; everything by default |
 
 | Column | Type | |
 | --- | --- | --- |
@@ -64,12 +64,12 @@ SELECT * FROM hifld_transmission_lines(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
 `hifld_antenna_structures(bbox => …)`: FCC antenna structures (subset of the ASR).
 
 ```sql
-SELECT * FROM hifld_antenna_structures(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_antenna_structures(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar |  | west,south,east,north in EPSG:4326; everything by default |
+| `bbox` | double[] |  | `ARRAY[west, south, east, north]` in EPSG:4326; everything by default |
 
 | Column | Type | |
 | --- | --- | --- |
@@ -109,12 +109,12 @@ SELECT * FROM hifld_antenna_structures(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
 `hifld_cellular_towers(bbox => …)`: FCC cellular licence sites.
 
 ```sql
-SELECT * FROM hifld_cellular_towers(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_cellular_towers(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar |  | west,south,east,north in EPSG:4326; everything by default |
+| `bbox` | double[] |  | `ARRAY[west, south, east, north]` in EPSG:4326; everything by default |
 
 | Column | Type | |
 | --- | --- | --- |
@@ -152,12 +152,12 @@ SELECT * FROM hifld_cellular_towers(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
 `hifld_hospitals(bbox => …)`: Hospitals.
 
 ```sql
-SELECT * FROM hifld_hospitals(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_hospitals(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar |  | west,south,east,north in EPSG:4326; everything by default |
+| `bbox` | double[] |  | `ARRAY[west, south, east, north]` in EPSG:4326; everything by default |
 
 | Column | Type | |
 | --- | --- | --- |
@@ -200,12 +200,12 @@ SELECT * FROM hifld_hospitals(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
 `hifld_ems_stations(bbox => …)`: Fire and EMS stations.
 
 ```sql
-SELECT * FROM hifld_ems_stations(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_ems_stations(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar |  | west,south,east,north in EPSG:4326; everything by default |
+| `bbox` | double[] |  | `ARRAY[west, south, east, north]` in EPSG:4326; everything by default |
 
 | Column | Type | |
 | --- | --- | --- |
@@ -241,12 +241,12 @@ SELECT * FROM hifld_ems_stations(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
 `hifld_electric_retail_territories(bbox => …)`: Electric retail service territories.
 
 ```sql
-SELECT * FROM hifld_electric_retail_territories(bbox => '-90.4,32.2,-90.0,32.5') LIMIT 10
+SELECT * FROM hifld_electric_retail_territories(bbox => ARRAY[-90.4, 32.2, -90.0, 32.5]) LIMIT 10
 ```
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `bbox` | varchar |  | west,south,east,north in EPSG:4326; everything by default |
+| `bbox` | double[] |  | `ARRAY[west, south, east, north]` in EPSG:4326; everything by default |
 
 | Column | Type | |
 | --- | --- | --- |

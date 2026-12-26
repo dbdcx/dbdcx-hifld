@@ -2,11 +2,11 @@
 //! short Parquet files.
 
 use std::cell::RefCell;
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 
 use dbdcx::arrow_array::cast::AsArray;
 use dbdcx::arrow_array::types::Float64Type;
-use dbdcx::arrow_array::{Array, RecordBatch};
+use dbdcx::arrow_array::{Array, ListArray, RecordBatch};
 use dbdcx::arrow_schema::DataType;
 use dbdcx_driver::{Argument, Call, Extension, Host, HttpRequest, HttpResponse, Kind, Output, Result};
 
@@ -50,8 +50,11 @@ fn file(name: &str) -> Vec<u8> {
     std::fs::read(format!("tests/answers/{name}")).unwrap()
 }
 
-fn text(text: &str) -> Argument {
-    Argument::Text(text.into())
+fn bbox(numbers: &[f64]) -> Argument {
+    let numbers = numbers.iter().copied().map(Some);
+    Argument::Constant(Arc::new(ListArray::from_iter_primitive::<Float64Type, _, _>([Some(
+        numbers,
+    )])))
 }
 
 fn run(function: &str, arguments: impl Into<Vec<Argument>>, host: &dyn Host) -> Result<Output> {
@@ -125,17 +128,20 @@ fn reads_a_file() {
 fn reads_the_rows_in_a_bbox() {
     let source = Source::new(|request, _| answer(request));
     // Longitudes of the rows 1000 to 1100, and of those, latitudes of the rows that end in 0 and 1
-    let output = run("hifld_hospitals", [text("-90.001,29.5,-88.999,31.5")], &source).unwrap();
+    let output = run("hifld_hospitals", [bbox(&[-90.001, 29.5, -88.999, 31.5])], &source).unwrap();
     let expected = (1000..=1100).filter(|i| i % 10 < 2).map(|i| format!("Hospital {i}"));
     assert_eq!(column(&output, "NAME"), expected.collect::<Vec<_>>());
     assert_eq!(column(&output, "geometry")[1], "POINT (-89.99 31)");
-    let output = run("hifld_hospitals", [text("10,10,11,11")], &source).unwrap();
+    let output = run("hifld_hospitals", [bbox(&[10.0, 10.0, 11.0, 11.0])], &source).unwrap();
     assert_eq!(output.row_count().unwrap(), 0);
 }
 
 #[test]
 fn checks_arguments_without_requests() {
     let source = Source::new(|_, _| panic!("a request"));
-    let message = error("hifld_hospitals", [text("1,2,3")], &source);
-    assert!(message.contains("bbox must be 'west,south,east,north'"), "{message}");
+    let message = error("hifld_hospitals", [bbox(&[1.0, 2.0, 3.0])], &source);
+    assert!(
+        message.contains("bbox must be ARRAY[west, south, east, north]"),
+        "{message}"
+    );
 }
