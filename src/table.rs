@@ -2,7 +2,7 @@
 
 use dbdcx::Error;
 use dbdcx::arrow_buffer::Buffer;
-use dbdcx::functions::{Description, Function, HostContext, Metadata, RunContext, TableWork, Unit, Worker};
+use dbdcx::functions::{Description, Function, HostContext, Metadata, RunContext, Unit, Work, Worker};
 
 use crate::parquet;
 use crate::tables::TABLES;
@@ -56,7 +56,7 @@ impl Function for ReadTable {
 
     /// Every file is a morsel.
     async fn run(metadata: &Metadata, cx: &mut RunContext) -> Result<(), Error> {
-        let work = TableWork::new(read).constant_state(metadata.bytes());
+        let work = Work::new(read).constant_state(metadata.bytes());
         cx.yield_work(work.consumes_morsel_list(called(metadata)?.urls).produces_output())
             .await?;
         Ok(())
