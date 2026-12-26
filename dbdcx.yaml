@@ -3,7 +3,7 @@ title: "HIFLD: U.S. Infrastructure"
 description: >
   Hospitals, fire and EMS stations, transmission lines, electric utilities, cellular towers and antennas in the United
   States, from the archived snapshot of HIFLD Open of August 2025.
-version: 0.0.4
+version: 0.0.5
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
